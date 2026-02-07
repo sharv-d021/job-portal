@@ -29,6 +29,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const photoEl = document.getElementById('photoPreview');
   const uploadEl = document.getElementById('profilePhoto');
   const editBtn = document.getElementById('edit-photo-btn');
+  const removePhotoBtn = document.getElementById('remove-photo-btn');
+  
   const saveBtn = document.getElementById('saveProfile');
   const card = document.querySelector('.profile-card');
 
@@ -123,6 +125,28 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     reader.readAsDataURL(file);
   });
+
+
+  // ---- REMOVE PROFILE PHOTO ----
+removePhotoBtn.addEventListener('click', () => {
+  const defaultAvatar =
+    "https://cdn-icons-png.flaticon.com/512/847/847969.png";
+
+  // reset UI
+  photoEl.src = defaultAvatar;
+
+  // update stored profile safely
+  profile.photo = '';
+  localStorage.setItem(
+    'careerhubProfile',
+    JSON.stringify(profile)
+  );
+
+  // tiny visual feedback
+  photoEl.classList.add('flash-glow');
+  setTimeout(() => photoEl.classList.remove('flash-glow'), 800);
+});
+
 
   // ---- SAVE PROFILE ----
   saveBtn.addEventListener('click', () => {
